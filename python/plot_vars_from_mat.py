@@ -2,7 +2,7 @@
 """
 Created on Fri Jul  5 16:48:10 2024
 
-@author: fig
+@author: Scott Greenwood
 """
 
 import matplotlib.pyplot as plt

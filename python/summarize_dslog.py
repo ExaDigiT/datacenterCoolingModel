@@ -2,7 +2,7 @@
 """
 Created on Thu Jun 13 09:50:53 2024
 
-@author: fig
+@author: Scott Greenwood
 """
 
 import sys

@@ -2,7 +2,7 @@
 """
 Created on Tue Jul  2 08:48:11 2024
 
-@author: fig
+@author: Scott Greenwood
 """
 
 x = [0,0.001,0.002,0.003,0.004,0.005,0.006,0.007,0.008,0.009,0.01,

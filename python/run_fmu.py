@@ -2,7 +2,7 @@
 """
 Created on Tue May 28 10:38:37 2024
 
-@author: fig
+@author: Scott Greenwood
 """
 
 import fmpy
