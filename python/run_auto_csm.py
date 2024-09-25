@@ -2,13 +2,13 @@
 """
 Created on Tue Jun 11 12:31:03 2024
 
-@author: fig
+@author: Scott Greenwood
 """
 
 import os
 import sys
 base_path = os.path.dirname(os.path.abspath(__file__))
-sys.path.append(os.path.join(base_path,r'../../auto-csm/AutoCSM'))
+sys.path.append(os.path.join(base_path,r'../../AutoCSM/AutoCSM'))
 from auto_csm import AutoCSM
 
 if __name__ == "__main__":
@@ -26,10 +26,10 @@ if __name__ == "__main__":
 
     # Example usage
     csm = AutoCSM(language='modelica', architecture='nested', terminal_animation=True)
-    csm.set_input_specification(json_file_path)
-    csm.set_output_path(output_path)
-    csm.create_architecture()
-    
-    csm.set_project_path(project_path)
+    csm.input_specification = json_file_path
+    csm.output_path = output_path
+    # This line creates a project with a file structure for the specified language and architecture
+    # csm.create_architecture() # Useful if a project is being created from scratch
+    csm.project_path = project_path
     csm.create_model(uniform=[False,False])
-    # csm.create_fmu(dependencies, experimentSettings={'solver':'Sdirk34hw','tolerance':1e-5})
+    csm.create_fmu(dependencies, experimentSettings={'solver':'Sdirk34hw','tolerance':1e-5})

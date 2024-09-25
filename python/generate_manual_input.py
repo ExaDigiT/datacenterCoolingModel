@@ -2,7 +2,7 @@
 """
 Created on Mon Jul  8 18:57:03 2024
 
-@author: fig
+@author: Scott Greenwood
 """
 outputfile = 'temp/manual_input.txt'
 # Manual
