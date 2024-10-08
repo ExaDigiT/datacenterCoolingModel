@@ -41,14 +41,18 @@ Advanced.Translation.ODEJacobianForDiscrete = true;
 
 ## Authors:
 Vineet Kumar (kumarv@ornl.gov), Oak Ridge National Laboratory.\
-Micheal Scott Greenwood (greenwoodms@ornl.gov), Oak Ridge National Laboratory.
+Michael Scott Greenwood (greenwoodms@ornl.gov), Oak Ridge National Laboratory.
 
 ## Acknowledgements:
 Wesley Brewer (brewerwh@ornl.gov), Oak Ridge National Laboratory.\
-Wesley Williams (williamswc@ornl.gov), Oak Ridge National Laboratory.
+Wesley Williams (williamswc@ornl.gov), Oak Ridge National Laboratory. \
+Nathan Parkison (parkisonjn), Oak Ridge National Laboratory. \
+David Grant (grantdr@ornl.gov), Oak Ridge National Laboratory.
 
 # Citation:
-V. Kumar, S. Greenwood, W. Brewer, “Thermo-Fluid Modeling Framework for Exascale Supercomputing Digital Twins: Part 1.” In Proceedings of the 2024 American Modelica Conference, Mansfield, CT, USA, October 2024.
+**Paper**:  V. Kumar et al., “Thermo-Fluid Modeling Framework for Supercomputer Digital Twins: Part 1, Demonstration at Exascale.” In Proceedings of the 2024 American Modelica Conference, Mansfield, CT, USA, October 2024.
+
+**Software**: V. Kumar and M. S. Greenwood. datacenterCoolingModel. Computer Software. https://code.ornl.gov/exadigit/datacenterCoolingModel. USDOE Office of Science (SC), Advanced Scientific Computing Research (ASCR). Web. doi:10.11578/dc.20240628.5.
 
 ## License:
 
