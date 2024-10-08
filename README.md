@@ -46,7 +46,7 @@ Michael Scott Greenwood (greenwoodms@ornl.gov), Oak Ridge National Laboratory.
 ## Acknowledgements:
 Wesley Brewer (brewerwh@ornl.gov), Oak Ridge National Laboratory.\
 Wesley Williams (williamswc@ornl.gov), Oak Ridge National Laboratory. \
-Nathan Parkison (parkisonjn), Oak Ridge National Laboratory. \
+Nathan Parkison (parkisonjn@ornl.gov), Oak Ridge National Laboratory. \
 David Grant (grantdr@ornl.gov), Oak Ridge National Laboratory.
 
 # Citation:
