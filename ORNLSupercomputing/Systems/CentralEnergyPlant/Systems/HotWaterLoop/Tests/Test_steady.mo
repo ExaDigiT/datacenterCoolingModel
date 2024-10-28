@@ -1,7 +1,7 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.HotWaterLoop.Tests;
 model Test_steady
   extends
-    ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest_FourPort_across_mT_pT_mT_pT(
+    TemplatesCSM.BaseClasses.Tests.PartialTest_FourPort_across_mT_pT_mT_pT(
       redeclare Models.v0 simulator);
   Modelica.Blocks.Sources.RealExpression numCTs(y=12) annotation (
      Placement(transformation(extent={{-30,50},{-10,70}})));

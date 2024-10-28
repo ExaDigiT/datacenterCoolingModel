@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.Datacenter;
 package Controls
-  extends ExaDigiT_AutoCSM.Icons.ControlsPackage;
+  extends TemplatesCSM.Icons.ControlsPackage;
 end Controls;

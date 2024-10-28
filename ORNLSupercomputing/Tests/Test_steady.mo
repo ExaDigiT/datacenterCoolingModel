@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Tests;
 model Test_steady "test steady state for the full system"
-  //   extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest(n=1,
+  //   extends TemplatesCSM.BaseClasses.Tests.PartialTest(n=1,
   //       redeclare Models.v0 simulator(
   //         structure(datacenter(n={2})),
   //         datacenter(
@@ -9,7 +9,7 @@ model Test_steady "test steady state for the full system"
   //             structure(cabinet(n={{{2,3},{2,2,3}}})),
   //             cabinet(sources(each Q_flow_total=if time < 1000 then 1e3 else 1e4))))));
 
-//   extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
+//   extends TemplatesCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
 //       Models.v0 simulator(structure(datacenter(n={2})), datacenter(structure(
 //             computeBlock(n={{2,3}})), computeBlock(structure(cabinet(n={{{2,3},{
 //                   2,2,3}}})), cabinet(sources(Q_flow_total={{{{if time < 1000
@@ -21,7 +21,7 @@ model Test_steady "test steady state for the full system"
 //                   1000 then 1e3 else 1e4,if time < 1000 then 1e3 else 1e4,if
 //                   time < 1000 then 1e3 else 1e4}}}}))))));
 
-  extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
+  extends TemplatesCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
       Models.v0 simulator(structure(datacenter(each n=1)), datacenter(structure(
             computeBlock(each n=25)), redeclare
           Systems.Datacenter.Systems.CoolingBlock.Models.v0 computeBlock(

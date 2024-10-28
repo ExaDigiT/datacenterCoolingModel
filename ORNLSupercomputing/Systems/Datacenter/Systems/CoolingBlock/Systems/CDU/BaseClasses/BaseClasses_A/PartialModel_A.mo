@@ -2,7 +2,7 @@ within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock.Systems.CDU.Ba
 partial model PartialModel_A
   extends BaseClasses.PartialModel;
   extends
-    ExaDigiT_AutoCSM.BaseClasses.Fluids.PartialFourPort_across(
+    TemplatesCSM.BaseClasses.Fluids.PartialFourPort_across(
     final port_a1,
     final port_b1,
     final port_a2,

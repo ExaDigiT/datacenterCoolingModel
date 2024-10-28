@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop;
 package BaseClasses
-  extends ExaDigiT_AutoCSM.Icons.BaseClassesPackage;
+  extends TemplatesCSM.Icons.BaseClassesPackage;
 end BaseClasses;

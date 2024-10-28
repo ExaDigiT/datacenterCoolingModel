@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop.Components;
 model CoolingTower
-  extends ExaDigiT_AutoCSM.BaseClasses.Fluids.PartialTwoPort_across(
+  extends TemplatesCSM.BaseClasses.Fluids.PartialTwoPort_across(
     port_b_nominal(p=data.cooling_tower_p, T=data.volCTWS2_Tinit),
     port_a_nominal(
       p=data.cooling_tower_p,

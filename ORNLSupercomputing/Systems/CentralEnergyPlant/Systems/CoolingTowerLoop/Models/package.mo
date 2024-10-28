@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop;
 package Models
-  extends ExaDigiT_AutoCSM.Icons.ModelsPackage;
+  extends TemplatesCSM.Icons.ModelsPackage;
 end Models;

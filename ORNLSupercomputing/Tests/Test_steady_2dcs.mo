@@ -1,7 +1,7 @@
 within ORNLSupercomputing.Tests;
 model Test_steady_2dcs
   "test steady state model for an assumed 2 datacenter model"
-  //   extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest(n=1,
+  //   extends TemplatesCSM.BaseClasses.Tests.PartialTest(n=1,
   //       redeclare Models.v0 simulator(
   //         structure(datacenter(n={2})),
   //         datacenter(
@@ -10,7 +10,7 @@ model Test_steady_2dcs
   //             structure(cabinet(n={{{2,3},{2,2,3}}})),
   //             cabinet(sources(each Q_flow_total=if time < 1000 then 1e3 else 1e4))))));
 
-//   extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
+//   extends TemplatesCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
 //       Models.v0 simulator(structure(datacenter(n={2})), datacenter(structure(
 //             computeBlock(n={{2,3}})), computeBlock(structure(cabinet(n={{{2,3},{
 //                   2,2,3}}})), cabinet(sources(Q_flow_total={{{{if time < 1000
@@ -22,7 +22,7 @@ model Test_steady_2dcs
 //                   1000 then 1e3 else 1e4,if time < 1000 then 1e3 else 1e4,if
 //                   time < 1000 then 1e3 else 1e4}}}}))))));
 
-  extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
+  extends TemplatesCSM.BaseClasses.Tests.PartialTest(n=1, redeclare
       Models.v1 simulator(
       structure(datacenter(each n=1)),
       redeclare Systems.Datacenter.Models.v0 datacenter_1(structure(
@@ -44,8 +44,6 @@ model Test_steady_2dcs
             cabinet(sources(each Q_flow_total=if time < 1000 then 1e4 else 1e5)))),
       redeclare Systems.CentralEnergyPlant.Models.v0 centralEnergyPlant));
 
-  Records.Datacenter.S_Frontier system_structure
-    annotation (Placement(transformation(extent={{-140,80},{-120,100}})));
 protected
   BaseClasses.ControlBus controlBus
     annotation (Placement(transformation(extent={{-20,20},{20,60}})));

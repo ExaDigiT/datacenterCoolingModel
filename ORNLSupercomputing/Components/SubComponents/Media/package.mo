@@ -7,6 +7,4 @@ package Media "This will hold all the medium models used in the other packages"
   Use package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater for base properties 
   Use package Medium = TRANSFORM.Media.Fluids.Water.LinearWaterHot_pT for temp. dep. properties"
                             annotation (choicesAllMatching=true);
-
-
 end Media;

@@ -10,8 +10,7 @@ dirWorking = user_profile + "/Documents/Dymola/";
 		
 libs = {"E:/Modelica/modelica-buildings/Buildings/package.mo",
 		"E:/Modelica/TRANSFORM-Library/TRANSFORM/package.mo",
-		"E:/ExaDigiT/AutoCSM/method/Modelica/ExaDigiT_AutoCSM/package.mo",
-		"E:/ExaDigiT/AutoCSM/method/Modelica/GenericCSM/package.mo",
+		"E:/ExaDigiT/AutoCSM/methods/modelica/ExaDigiT_AutoCSM/package.mo",
 		"E:/ExaDigiT/datacenterCoolingModel/ORNLSupercomputing/package.mo"} ;
 
 // Open Libraries

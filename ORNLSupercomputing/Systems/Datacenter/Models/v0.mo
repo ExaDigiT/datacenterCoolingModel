@@ -32,8 +32,8 @@ model v0
     nPorts_a=structure.computeBlock.n_int + 1,
     nPorts_b=1)
     annotation (Placement(transformation(extent={{50,-10},{70,10}})));
-  replaceable Systems.CoolingBlock.Models.v0 computeBlock[structure.computeBlock.n_int]
-    (redeclare Systems.CoolingBlock.Systems.CDU.Models.v0 cdu) constrainedby
+  replaceable Systems.CoolingBlock.Models.v0 computeBlock[structure.computeBlock.n_int](
+     redeclare Systems.CoolingBlock.Systems.CDU.Models.v0 cdu) constrainedby
     Systems.CoolingBlock.BaseClasses.BaseClasses_A.PartialModel_A(redeclare
       package Medium = Medium) annotation (Placement(transformation(extent={{-10,
             -10},{10,10}})), choicesAllMatching=true);

@@ -4,5 +4,5 @@ model NULL
     redeclare replaceable Controls.NULL controls,
     redeclare replaceable Sources.NULL sources,
     redeclare replaceable Data.NULL data);
-  extends ExaDigiT_AutoCSM.Icons.NULL;
+  extends TemplatesCSM.Icons.NULL;
 end NULL;

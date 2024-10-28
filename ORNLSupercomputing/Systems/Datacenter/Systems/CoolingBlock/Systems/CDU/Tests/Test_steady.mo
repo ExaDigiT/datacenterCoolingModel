@@ -1,7 +1,7 @@
 within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock.Systems.CDU.Tests;
 model Test_steady "steady state test of a CDU"
   extends
-    ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest_FourPort_across_mT_pT_mT_pT(
+    TemplatesCSM.BaseClasses.Tests.PartialTest_FourPort_across_mT_pT_mT_pT(
     n=1,
       redeclare replaceable Models.v0 simulator constrainedby
       BaseClasses.BaseClasses_A.PartialModel_A,

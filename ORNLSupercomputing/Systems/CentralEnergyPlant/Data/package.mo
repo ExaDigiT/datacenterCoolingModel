@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant;
 package Data
-  extends ExaDigiT_AutoCSM.Icons.DataPackage;
+  extends TemplatesCSM.Icons.DataPackage;
 end Data;

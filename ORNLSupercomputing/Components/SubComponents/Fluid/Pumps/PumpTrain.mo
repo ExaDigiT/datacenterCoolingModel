@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Components.SubComponents.Fluid.Pumps;
 model PumpTrain
-  extends ExaDigiT_AutoCSM.BaseClasses.Fluids.PartialTwoPort_across(final port_a, final port_b);
+  extends TemplatesCSM.BaseClasses.Fluids.PartialTwoPort_across(final port_a, final port_b);
   replaceable
   TRANSFORM.Fluid.Valves.ValveLinear valve(
     dp_start=500,

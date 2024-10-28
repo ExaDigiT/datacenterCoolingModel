@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop.Tests;
 model Test_steady
-  extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest_TwoPort_across_pT_pT(
+  extends TemplatesCSM.BaseClasses.Tests.PartialTest_TwoPort_across_pT_pT(
       redeclare Models.v0 simulator);
 protected
   BaseClasses.ControlBus controlBus annotation (Placement(

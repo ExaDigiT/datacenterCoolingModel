@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.Datacenter;
 package Systems
-  extends ExaDigiT_AutoCSM.Icons.SystemPackage;
+  extends TemplatesCSM.Icons.SystemPackage;
 end Systems;

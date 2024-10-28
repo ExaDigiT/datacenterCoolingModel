@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.HotWaterLoop.BaseClasses;
 model Summary
-  extends ExaDigiT_AutoCSM.BaseClasses.Systems.PartialSummary;
+  extends TemplatesCSM.BaseClasses.Systems.PartialSummary;
   input SI.MassFlowRate m_flow_htw = 0.0 "HTW mass flow rate" annotation(Dialog(group="Inputs"));
   output Real V_flow_htw_GPM = m_flow_htw/0.063 "HTW primary volume flow rate in GPM"  annotation(Dialog(group="Outputs", enable=false));
 
