@@ -45,10 +45,10 @@ if __name__ == "__main__":
     csm.project_path = project_path
 
     # Create the model for export to FMU (i.e., Simulator.mo)
-    csm.create_model(uniform=[False, False])
+    csm.create_model(uniform=[False, False], force_redeclare=True)
 
     # Create the setup.mos file (optional)
     csm.create_setup(dependencies, compiler='dymola')
             
     # Generate the FMU (i.e., Simulator.fmu)
-    csm.create_fmu(dependencies, experimentSettings={'solver':'Sdirk34hw','tolerance':1e-5})
+    # csm.create_fmu(dependencies, experimentSettings={'solver':'Sdirk34hw','tolerance':1e-5})
