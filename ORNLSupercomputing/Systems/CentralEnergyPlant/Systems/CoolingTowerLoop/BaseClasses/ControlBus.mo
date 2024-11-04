@@ -1,6 +1,4 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop.BaseClasses;
 expandable connector ControlBus
-  extends ExaDigiT_AutoCSM.BaseClasses.PartialControlBus;
-  outer Structure structure annotation (Placement(transformation(
-          extent={{-10,60},{10,80}})));
+  extends TemplatesCSM.BaseClasses.PartialControlBus;
 end ControlBus;

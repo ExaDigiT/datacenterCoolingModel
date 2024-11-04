@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock.Systems.Cabinet;
 package Systems
-  extends ExaDigiT_AutoCSM.Icons.SystemPackage;
+  extends TemplatesCSM.Icons.SystemPackage;
 end Systems;

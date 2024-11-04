@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock.Systems.CDU.BaseClasses;
 model Summary
-  extends ExaDigiT_AutoCSM.BaseClasses.Systems.PartialSummary;
+  extends TemplatesCSM.BaseClasses.Systems.PartialSummary;
 
   input SI.MassFlowRate m_flow_prim = 0.0 "CDU primary mass flow rate" annotation(Dialog(group="Inputs"));
   output Real V_flow_prim_GPM = m_flow_prim/0.063 "CDU primary volume flow rate in GPM"  annotation(Dialog(group="Outputs", enable=false));

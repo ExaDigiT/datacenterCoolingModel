@@ -2,5 +2,5 @@ within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock.Systems.Cabine
 model NULL
   extends BaseClasses.PartialControls(redeclare Data.NULL
       data);
-  extends ExaDigiT_AutoCSM.Icons.NULL;
+  extends TemplatesCSM.Icons.NULL;
 end NULL;

@@ -5,8 +5,8 @@ model v1
     redeclare replaceable Data.v0 data,
     redeclare replaceable Sources.NULL sources);
 
-  replaceable Systems.Datacenter.Models.v0 datacenter[structure.datacenter.n_int]
-    (redeclare Systems.Datacenter.Systems.CoolingBlock.Models.v0 computeBlock(
+  replaceable Systems.Datacenter.Models.v0 datacenter[structure.datacenter.n_int](
+     redeclare Systems.Datacenter.Systems.CoolingBlock.Models.v0 computeBlock(
         redeclare Systems.Datacenter.Systems.CoolingBlock.Systems.CDU.Models.v0
         cdu)) constrainedby
     Systems.Datacenter.BaseClasses.BaseClasses_A.PartialModel_A(redeclare
@@ -53,8 +53,8 @@ model v1
       package Medium = Medium, final nParallel=structure.centralEnergyPlant.n)
     if structure.centralEnergyPlant.useParallel
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  replaceable Systems.Datacenter.Models.v0 datacenter_1[structure.datacenter_1.n_int]
-    (redeclare Systems.Datacenter.Systems.CoolingBlock.Models.v0 computeBlock(
+  replaceable Systems.Datacenter.Models.v0 datacenter_1[structure.datacenter_1.n_int](
+     redeclare Systems.Datacenter.Systems.CoolingBlock.Models.v0 computeBlock(
         redeclare Systems.Datacenter.Systems.CoolingBlock.Systems.CDU.Models.v0
         cdu)) constrainedby
     Systems.Datacenter.BaseClasses.BaseClasses_A.PartialModel_A(redeclare

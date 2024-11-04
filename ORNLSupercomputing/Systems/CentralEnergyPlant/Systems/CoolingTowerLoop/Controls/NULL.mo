@@ -1,5 +1,5 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop.Controls;
 model NULL
   extends BaseClasses.PartialControls(redeclare Data.NULL data);
-  extends ExaDigiT_AutoCSM.Icons.NULL;
+  extends TemplatesCSM.Icons.NULL;
 end NULL;

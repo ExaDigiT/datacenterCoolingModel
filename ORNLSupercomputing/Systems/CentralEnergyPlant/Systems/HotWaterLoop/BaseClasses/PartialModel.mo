@@ -1,13 +1,12 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.HotWaterLoop.BaseClasses;
 partial model PartialModel
-  extends ExaDigiT_AutoCSM.BaseClasses.Systems.PartialModel(
+  extends TemplatesCSM.BaseClasses.Systems.PartialModel(
     redeclare Summary summary,
-    redeclare final ControlBus controlBus,
     redeclare replaceable PartialData data constrainedby PartialData,
+    redeclare final ControlBus controlBus,
+    redeclare Structure structure,
     redeclare replaceable PartialControls controls constrainedby
-      PartialControls,
-    redeclare replaceable PartialSources sources constrainedby PartialSources);
-
-  inner parameter Structure structure annotation (Placement(
-        transformation(extent={{-110,120},{-90,140}})));
+      PartialControls(final structure=structure),
+    redeclare replaceable PartialSources sources constrainedby PartialSources(
+        final structure=structure));
 end PartialModel;

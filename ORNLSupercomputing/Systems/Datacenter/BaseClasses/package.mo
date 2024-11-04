@@ -1,5 +1,5 @@
 within ORNLSupercomputing.Systems.Datacenter;
 package BaseClasses
-  extends ExaDigiT_AutoCSM.Icons.BaseClassesPackage;
+  extends TemplatesCSM.Icons.BaseClassesPackage;
 
 end BaseClasses;

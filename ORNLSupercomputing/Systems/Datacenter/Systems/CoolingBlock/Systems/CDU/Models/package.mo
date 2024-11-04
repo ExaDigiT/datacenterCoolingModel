@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock.Systems.CDU;
 package Models
-  extends ExaDigiT_AutoCSM.Icons.ModelsPackage;
+  extends TemplatesCSM.Icons.ModelsPackage;
 end Models;

@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop.Tests;
 model Test_dynamic
-  extends ExaDigiT_AutoCSM.BaseClasses.Tests.PartialTest_TwoPort_across_pT_pT(
+  extends TemplatesCSM.BaseClasses.Tests.PartialTest_TwoPort_across_pT_pT(
       redeclare Models.v0 simulator(sources(Towb=(data_1_min.y[3] - 32)*5/9 + 273.15)),
     boundary_outlet(use_p_in=true,      use_T_in=true),
     boundary_inlet(use_p_in=true, use_T_in=true));

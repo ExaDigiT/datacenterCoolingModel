@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.Datacenter.Systems.CoolingBlock;
 package Sources
-  extends ExaDigiT_AutoCSM.Icons.SourcesPackage;
+  extends TemplatesCSM.Icons.SourcesPackage;
 end Sources;

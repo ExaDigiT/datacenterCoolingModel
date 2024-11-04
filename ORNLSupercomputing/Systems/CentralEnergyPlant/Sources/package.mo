@@ -1,4 +1,4 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant;
 package Sources
-  extends ExaDigiT_AutoCSM.Icons.SourcesPackage;
+  extends TemplatesCSM.Icons.SourcesPackage;
 end Sources;

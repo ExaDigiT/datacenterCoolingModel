@@ -1,4 +1,4 @@
 within ORNLSupercomputing.BaseClasses;
 model Summary
-  extends ExaDigiT_AutoCSM.BaseClasses.Systems.PartialSummary;
+  extends TemplatesCSM.BaseClasses.Systems.PartialSummary;
 end Summary;

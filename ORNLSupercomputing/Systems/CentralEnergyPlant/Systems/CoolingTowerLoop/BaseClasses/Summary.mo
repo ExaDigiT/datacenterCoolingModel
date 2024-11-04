@@ -1,6 +1,6 @@
 within ORNLSupercomputing.Systems.CentralEnergyPlant.Systems.CoolingTowerLoop.BaseClasses;
 model Summary
-  extends ExaDigiT_AutoCSM.BaseClasses.Systems.PartialSummary;
+  extends TemplatesCSM.BaseClasses.Systems.PartialSummary;
   input SI.MassFlowRate m_flow_ctw = 0.0 "CTW mass flow rate" annotation(Dialog(group="Inputs"));
   output Real V_flow_ctw_GPM = m_flow_ctw/0.063 "CTW primary volume flow rate in GPM"  annotation(Dialog(group="Outputs", enable=false));
 
