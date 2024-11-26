@@ -8,7 +8,8 @@ model v0
     port_b_nominal(p=2.9e5, T=293.15),
     redeclare replaceable Data.Data data(res_from_CTWP_dp=25000),
     redeclare replaceable Controls.CS_PumpAndStagingControl
-      controls,
+      controls(nCTs=nCoolingTowers*4,
+                                    nCTWPs=nPumpTrains),
     redeclare replaceable Sources.v0 sources,
     summary(
       m_flow_ctw=port_a.m_flow,
