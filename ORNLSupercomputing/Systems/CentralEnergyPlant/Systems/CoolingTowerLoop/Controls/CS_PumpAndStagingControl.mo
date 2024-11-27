@@ -49,8 +49,11 @@ model CS_PumpAndStagingControl
   parameter Real gain=14.8;
   // deg. C
   parameter Real yb=0.01*CTWP_Nrel_min;
-  parameter Integer nCT_start=11;
-  parameter Integer nCTWP_start=3;
+  parameter Integer nCTs=16;
+  parameter Integer nCTWPs=4;
+  parameter Integer nCT_start=min(11,nCTs);
+  parameter Integer nCTWP_start=min(3,nCTWPs);
+  parameter Integer nCTWP_min=min(2,nCTWPs);
   parameter Real dp_nom=24.0;
   parameter Modelica.Units.SI.Frequency f_cut=100.0
     "Low pass filter cut-off freq.";
@@ -80,11 +83,16 @@ model CS_PumpAndStagingControl
   ORNLSupercomputing.Components.SubComponents.Controls.Testing.CTW_Loop.BaseClasses.CTWP_Staging
     CTWP_Staging(
     nPUMP_start=nCTWP_start,
+    nPUMP_min=nCTWP_min,
+    nPUMP_max=nCTWPs,
     PUMP_Nrel_min=CTWP_Nrel_stageUp,
     PUMP_Nrel_max=CTWP_Nrel_stageDown,
     tolerance=0.1) annotation (Placement(transformation(extent={{70,30},{90,10}})));
   ORNLSupercomputing.Components.SubComponents.Controls.Testing.CTW_Loop.BaseClasses.CT_staging
-    CT_Staging(nCT_start=nCT_start) annotation (Placement(transformation(
+    CT_Staging(
+    nCT_start=min(nCT_start, nCTs),
+    nCT_min=min(7, nCTs),
+    nCT_max=nCTs)                   annotation (Placement(transformation(
         extent={{10,10},{-10,-10}},
         rotation=180,
         origin={-70,-50})));
@@ -113,21 +121,21 @@ model CS_PumpAndStagingControl
         rotation=0,
         origin={-164,-60})));
   TRANSFORM.Blocks.ArrayToMatrix arrayToMatrix(
-    n=16,
-    nrows=4,
+    n=replicator.nout,
+    nrows=integer(nCTs/arrayToMatrix.ncolumns),
     ncolumns=4)
     annotation (Placement(transformation(extent={{-20,-70},{0,-50}})));
-  Modelica.Blocks.Routing.Replicator replicator(nout=16)
+  Modelica.Blocks.Routing.Replicator replicator(nout=nCTs)
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=180,
         origin={-10,-20})));
   TRANSFORM.Blocks.ArrayToMatrix arrayToMatrix1(
-    n=16,
-    nrows=4,
-    ncolumns=4)
+    n=replicator.nout,
+    nrows=arrayToMatrix.nrows,
+    ncolumns=arrayToMatrix.ncolumns)
     annotation (Placement(transformation(extent={{20,-30},{40,-10}})));
-  Modelica.Blocks.Routing.Replicator replicator1(nout=4)
+  Modelica.Blocks.Routing.Replicator replicator1(nout=nCTWPs)
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=180,

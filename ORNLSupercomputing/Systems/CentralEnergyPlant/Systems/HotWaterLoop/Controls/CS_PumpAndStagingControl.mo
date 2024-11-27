@@ -16,7 +16,10 @@ model CS_PumpAndStagingControl
   parameter Real HTWP_Nrel_min=53.0 "Min. %N HTWP";
   parameter Real HTWP_Nrel_max=72.0 "Max. %N HTWP";
   parameter Real HTWP_Nrel_start=55.0 "Starting %N HTWP";
-  parameter Integer HTWP_nPUMP_start=2 "Starting no. of HTWPs";
+  parameter Integer nHTWPs = 4 "Maximum no. of HTWPs";
+  parameter Integer nEHXs = 4 "Maximum no. of EHXs";
+  parameter Integer nHTWP_start=min(2, nHTWPs) "Starting no. of HTWPs";
+  parameter Integer nEHX_start=min(3, nEHXs) "Starting no. of EHXs";
   // Control Systems
   parameter Real k_s=1.0;
   parameter Real Ti=30;
@@ -24,11 +27,13 @@ model CS_PumpAndStagingControl
   parameter Real gain=14.8;
 
   ORNLSupercomputing.Components.SubComponents.Controls.Testing.HTW_Loop.BaseClasses.EHX_Staging
-    EHX_Staging(nEHX_start=4) annotation (Placement(transformation(
+    EHX_Staging(nEHX_start=nEHX_start, nEHX_max=nEHXs)
+                              annotation (Placement(transformation(
           extent={{-10,-60},{10,-40}})));
   ORNLSupercomputing.Components.SubComponents.Controls.Testing.HTW_Loop.BaseClasses.HTWP_Staging
     HTWP_Staging(
-    nPUMP_start=HTWP_nPUMP_start,
+    nPUMP_start=nHTWP_start,
+    nPUMP_max=nHTWPs,
                  PUMP_Nrel_min=HTWP_Nrel_min, PUMP_Nrel_max=
         HTWP_Nrel_max) annotation (Placement(transformation(extent={
             {90,-20},{110,0}})));
@@ -51,7 +56,7 @@ model CS_PumpAndStagingControl
     HTWP_Nrel_start=HTWP_Nrel_start) annotation (Placement(
         transformation(extent={{-40,-10},{-20,10}})));
 
-  Modelica.Blocks.Routing.Replicator replicator(nout=4)
+  Modelica.Blocks.Routing.Replicator replicator(nout=nHTWPs)
     annotation (Placement(transformation(extent={{90,20},{110,40}})));
 equation
   connect(controlBus.valveHTWP, HTWP_Staging.valvePUMP)

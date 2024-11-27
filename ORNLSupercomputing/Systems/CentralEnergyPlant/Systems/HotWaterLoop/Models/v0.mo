@@ -15,7 +15,8 @@ model v0
       T=293.15,
       m_flow=500.0),
     port_b2_nominal(p=2.6e5, T=297.95),
-    redeclare replaceable Controls.CS_PumpAndStagingControl controls,
+    redeclare replaceable Controls.CS_PumpAndStagingControl controls(nHTWPs=
+          nPumpTrains, nEHXs=nHeatExchangerTrains),
     redeclare replaceable Sources.NULL sources,
     redeclare replaceable Data.Data data,
     summary(
@@ -32,24 +33,23 @@ model v0
     parameter Integer nPumpTrains = 4;
     parameter Integer nHeatExchangerTrains = 4;
 
-  ORNLSupercomputing.Components.SubComponents.Fluid.HeatExchangers.EHX
-    EHX1[4](
+  ORNLSupercomputing.Components.SubComponents.Fluid.HeatExchangers.EHX EHX1[
+    nHeatExchangerTrains](
     redeclare package Medium_1 = Medium_1,
-    redeclare package Medium_2 = Medium_2,       EHX_p_a_start_1(
-        displayUnit="Pa")) annotation (Placement(transformation(
-          extent={{-10,-66},{10,-46}})));
-  TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance
-                                                      res_to_EHX[4](
-     redeclare package Medium = Medium_1, R=data.res_to_EHX_dP/(port_a1_nominal.m_flow
-        /nHeatExchangerTrains))
+    redeclare package Medium_2 = Medium_2,
+    EHX_p_a_start_1(displayUnit="Pa"))
+    annotation (Placement(transformation(extent={{-10,-66},{10,-46}})));
+  TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_to_EHX[
+    nHeatExchangerTrains](redeclare package Medium = Medium_1, R=data.res_to_EHX_dP
+        /(port_a1_nominal.m_flow/nHeatExchangerTrains))
     annotation (Placement(transformation(extent={{-74,-10},{-54,10}})));
-  TRANSFORM.Fluid.Valves.ValveLinear valveEHX1a[4](
+  TRANSFORM.Fluid.Valves.ValveLinear valveEHX1a[nHeatExchangerTrains](
     redeclare package Medium = Medium_1,
     dp_start(displayUnit="Pa") = 50,
     m_flow_start=75,
     dp_nominal(displayUnit="Pa") = 100,
-    m_flow_nominal=100) annotation (Placement(transformation(
-          extent={{-40,-10},{-20,10}})));
+    m_flow_nominal=100)
+    annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
   TRANSFORM.Fluid.Sensors.PressureTemperature TP_HTWS(
     redeclare package Medium = Medium_1,
     redeclare function iconUnit =
@@ -71,8 +71,8 @@ model v0
     redeclare model Geometry =
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume
         (V=data.volHTWR2_vol),
-    nPorts_b=4,
-    nPorts_a=nPumpTrains)
+    nPorts_a=nPumpTrains,
+    nPorts_b=nHeatExchangerTrains)
                 annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=0,
@@ -84,8 +84,9 @@ model v0
     redeclare model Geometry =
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume
         (V=data.volHTWS_vol),
-    nPorts_a=4,
-    nPorts_b=2) annotation (Placement(transformation(
+    nPorts_b=2,
+    nPorts_a=nHeatExchangerTrains)
+                annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={50,0})));
@@ -108,13 +109,13 @@ model v0
         extent={{10.5,-10.25},{-10.5,10.25}},
         rotation=180,
         origin={-91.5,59.75})));
-  TRANSFORM.Fluid.Valves.ValveLinear valveEHX1b[4](
+  TRANSFORM.Fluid.Valves.ValveLinear valveEHX1b[nHeatExchangerTrains](
     redeclare package Medium = Medium_2,
     dp_start(displayUnit="Pa") = 50,
     m_flow_start=100,
     dp_nominal(displayUnit="Pa") = 100,
-    m_flow_nominal=125) annotation (Placement(transformation(
-          extent={{50,-70},{30,-50}})));
+    m_flow_nominal=125)
+    annotation (Placement(transformation(extent={{50,-70},{30,-50}})));
   TRANSFORM.Fluid.Volumes.MixingVolume plenum_inlet_a2(
     redeclare package Medium = Medium_2,
     p_start=data.volHTWS_pinit,
@@ -123,7 +124,8 @@ model v0
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume
         (V=0.01),
     nPorts_a=1,
-    nPorts_b=4) annotation (Placement(transformation(
+    nPorts_b=nHeatExchangerTrains)
+                annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=0,
         origin={70,-60})));
@@ -134,8 +136,9 @@ model v0
     redeclare model Geometry =
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume
         (V=0.01),
-    nPorts_a=4,
-    nPorts_b=1) annotation (Placement(transformation(
+    nPorts_b=1,
+    nPorts_a=nHeatExchangerTrains)
+                annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=0,
         origin={-50,-60})));
@@ -204,9 +207,8 @@ model v0
         rotation=90,
         origin={70,40})));
 equation
-  connect(valveEHX1a.port_b, EHX1.port_a1) annotation (Line(
-        points={{-20,0},{-14,0},{-14,-52},{-10,-52}}, color={0,127,
-          255}));
+  connect(valveEHX1a.port_b, EHX1.port_a1) annotation (Line(points={{-20,0},{-14,
+          0},{-14,-52},{-10,-52}}, color={0,127,255}));
 
   connect(TP_HTWS.p, controlBus.pHotSupply) annotation (Line(
       points={{146,82.4},{164,82.4},{164,82},{180,82},{180,100},{0,100}},
@@ -232,8 +234,8 @@ equation
       thickness=0.5,
       pattern=LinePattern.Dash));
 
-  connect(EHX1.port_a2, valveEHX1b.port_b) annotation (Line(
-        points={{10,-60},{30,-60}}, color={0,127,255}));
+  connect(EHX1.port_a2, valveEHX1b.port_b)
+    annotation (Line(points={{10,-60},{30,-60}}, color={0,127,255}));
   connect(res_from_E102.port_a, port_a1) annotation (Line(points={
           {-127,60},{-180,60}}, color={0,127,255}));
   connect(TP_HTWR.port, port_a1) annotation (Line(points={{-140,70},{-140,60},{
@@ -242,19 +244,8 @@ equation
       Line(points={{-97.8,59.75},{-97.8,60},{-113,60}},   color={0,
           127,255}));
 
-  connect(EHX1.port_b1, volHTWS.port_a) annotation (Line(points={{
-          10,-52},{16,-52},{16,0},{44,0}}, color={0,127,255}));
   connect(TP_HTWS.port, port_b1)
     annotation (Line(points={{140,70},{140,60},{180,60}}, color={0,127,255}));
-  connect(res_to_EHX.port_b, valveEHX1a.port_a) annotation (Line(
-        points={{-57,0},{-40,0}}, color={0,127,255}));
-  connect(plenum_outlet_b2.port_a, EHX1.port_b2) annotation (Line(
-        points={{-44,-60},{-10,-60}}, color={0,127,255}));
-  connect(valveEHX1b.port_a, plenum_inlet_a2.port_b) annotation (
-      Line(points={{50,-60},{64,-60}}, color={0,127,255}));
-  connect(volHTWR2.port_b, res_to_EHX.port_a) annotation (Line(
-        points={{-22,60},{0,60},{0,20},{-90,20},{-90,0},{-71,0}},
-        color={0,127,255}));
   connect(controlBus.valveEHX, valveEHX1a.opening) annotation (
       Line(
       points={{0,100},{-180,100},{-180,30},{-30,30},{-30,8}},
@@ -286,7 +277,7 @@ equation
       pattern=LinePattern.Dash,
       thickness=0.5));
   connect(volHTWR1.port_b, pumpTrain.port_a) annotation (Line(points={{-85.2,
-          59.75},{-77.6,59.75},{-77.6,60},{-70,60}}, color={0,127,255}));
+          59.75},{-86,60},{-70,60}},                 color={0,127,255}));
   connect(volHTWR2.port_a, pumpTrain.port_b)
     annotation (Line(points={{-34,60},{-50,60}}, color={0,127,255}));
   connect(volHTWS.port_b[1], res_outlet.port_a) annotation (Line(points={{56,
@@ -297,5 +288,15 @@ equation
     annotation (Line(points={{70,33},{70,0.25},{56,0.25}}, color={0,127,255}));
   connect(res_press.port_b, press_HTWP.port)
     annotation (Line(points={{70,47},{70,61.6}}, color={0,127,255}));
+  connect(EHX1.port_b1, volHTWS.port_a) annotation (Line(points={{10,-52},{14,-52},
+          {14,0},{44,0}}, color={0,127,255}));
+  connect(valveEHX1b.port_a, plenum_inlet_a2.port_b)
+    annotation (Line(points={{50,-60},{64,-60}}, color={0,127,255}));
+  connect(plenum_outlet_b2.port_a, EHX1.port_b2)
+    annotation (Line(points={{-44,-60},{-10,-60}}, color={0,127,255}));
+  connect(res_to_EHX.port_b, valveEHX1a.port_a)
+    annotation (Line(points={{-57,0},{-40,0}}, color={0,127,255}));
+  connect(res_to_EHX.port_a, volHTWR2.port_b) annotation (Line(points={{-71,0},{
+          -88,0},{-88,20},{0,20},{0,60},{-22,60}}, color={0,127,255}));
   annotation (experiment(StopTime=1, __Dymola_Algorithm="Dassl"));
 end v0;

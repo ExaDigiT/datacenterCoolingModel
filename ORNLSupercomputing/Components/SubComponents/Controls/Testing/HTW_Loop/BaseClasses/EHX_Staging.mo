@@ -16,7 +16,7 @@ model EHX_Staging "EHX staging logic"
   // time constant to open/close valves
   parameter Integer nEHX_max=4 "Max number of EHXs" annotation(Dialog(group="Inputs"));
   // max. no of EHXs
-  parameter Real nCT_crit[nEHX_max] = {1, 4, 8, 12} "no of cooling towers for staging EHXs" annotation(Dialog(group="Inputs"));
+  parameter Real nCT_crit[nEHX_max] = {1, 4, 8, 12}[1:nEHX_max] "no of cooling towers for staging EHXs" annotation(Dialog(group="Inputs"));
   // Criteria for staging EHXs
   parameter Real valve_opening_min = 0.01 "Minimium opening of valves";
   Real valve_int[nEHX_max];
