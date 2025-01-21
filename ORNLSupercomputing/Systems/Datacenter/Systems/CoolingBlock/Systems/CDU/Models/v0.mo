@@ -17,7 +17,7 @@ model v0
     summary(
       m_flow_prim=port_a1.m_flow,
       m_flow_sec=HEX.port_a1.m_flow,
-      W_flow_CDUP=CDUP.W,
+      W_flow_CDUP=CDUP.W*CDUP.nParallel,
       T_prim_s=FacSup_pT.T,
       T_prim_r=FacRet_pT.T,
       T_sec_s=CabSup_pT.T,
