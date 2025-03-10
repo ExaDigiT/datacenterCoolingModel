@@ -50,9 +50,37 @@ Nathan Parkison (parkisonjn@ornl.gov), Oak Ridge National Laboratory. \
 David Grant (grantdr@ornl.gov), Oak Ridge National Laboratory.
 
 # Citation:
-**Paper**:  V. Kumar et al., “Thermo-Fluid Modeling Framework for Supercomputer Digital Twins: Part 1, Demonstration at Exascale.” In Proceedings of the 2024 American Modelica Conference, Mansfield, CT, USA, October 2024.
+If you use ExaDigiT and/or datacenterCoolingModel in your research, please cite our work:
 
-**Software**: V. Kumar and M. S. Greenwood. datacenterCoolingModel. Computer Software. https://code.ornl.gov/exadigit/datacenterCoolingModel. USDOE Office of Science (SC), Advanced Scientific Computing Research (ASCR). Web. doi:10.11578/dc.20240628.5.
+**ExaDigit**:
+
+    @inproceedings{exadigit,
+    title={ExaDigiT: A Framework for Digital Twins of Liquid-cooled Supercomputers Demonstrating Comprehensive Modeling of Workloads, Power, and Cooling},
+    author={Brewer, W. and Dash, S. and Maiterth, S. and Greenwood, S. and Shin, W. and Grant, D. and others},
+    booktitle={SC24: International Conference for High Performance Computing, Networking, Storage and Analysis},
+    pages={1--18},
+    year={2024},
+    organization={IEEE}
+    }
+
+**datacenterCoolingModel**:
+
+    @inproceedings{datacenterCoolingModel,
+    title={Thermo-fluid Modeling Framework for Supercomputer Digital Twins: Part 1, Fluid Modeling Framework for Supercomputer Digital Twins: Part 1, Demonstration at Exascale},
+    author={Kumar, V. and Greenwood, S. and Brewer, W. and Williams, W. and Grant, D. and Parkison, N.},
+    booktitle={America Modelica Conference},
+    pages={199--207},
+    year={2024},
+    organization={Modelica Association}
+    }
+
+**Software**: 
+
+    @misc{doecode_133738,
+    title = {datacenterCoolingModel},
+    author = {Kumar, Vineet and Greenwood, Michael S.},
+    abstractNote = {ExaDigiT is a framework for developing comprehensive digital twins of liquid-cooled supercomputers, which has three main modules: (1) a python-based Resource Allocator and Power Simulator (RAPS), (2) a Modelica-based Thermo-Fluidic cooling model, and (3) a C++-based augmented reality model built on Unreal Engine 5. The Modelica-based cooling model is primarily built-on the open-source Transient Simulation Framework of Reconfigurable Models (TRANSFORM) library and the soon to be open-source autocsm library. The library follows the templating architecture developed in the TRANSFORM and the autocsm libraries. This tool can be easily extended to model other Frontier-like liquid cooled supercomputers.},
+    }
 
 ## License:
 
