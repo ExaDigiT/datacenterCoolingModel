@@ -19,6 +19,7 @@ model v0
       T_fac_ctw_s=TP_CTWS.T,
       W_flow_CTWP=sum(pumpTrain[:].pump.W),
       W_flow_CT=sum(coolingTower.cell[:].CT.PFan),
+      Q_flow_CT=-1*sum(coolingTower.cell[:].CT.Q_flow),
       N_CTWP=controls.switch_setpoint.y,
       n_CTWPs=controls.CTWP_Staging.nPUMP,
       n_CTs=controls.CT_Staging.nCT));
