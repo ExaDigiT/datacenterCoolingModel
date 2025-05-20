@@ -22,6 +22,9 @@ model Summary
   input SI.HeatFlowRate W_flow_CT = 0.0 "CT power consumption" annotation(Dialog(group="Inputs"));
   output Real W_flow_CT_kW = W_flow_CT*1e-3 "CT power consumption in kW"  annotation(Dialog(group="Outputs", enable=false));
 
+  input SI.HeatFlowRate Q_flow_CT = 0.0 "Cooling tower heat removed" annotation(Dialog(group="Inputs"));
+  output Real m_flow_evap = Q_flow_CT/(2260*1e3) "Cooling tower water evaporation rate in kg/s"  annotation(Dialog(group="Outputs", enable=false));
+
   input Real N_CTWP = 0 "% speed of CTWP pump" annotation(Dialog(group="Inputs"));
 
   input Integer n_CTWPs = 0 "No. of CTWP pumps in operation" annotation(Dialog(group="Inputs"));
