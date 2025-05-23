@@ -72,6 +72,8 @@ If you use ExaDigiT and/or datacenterCoolingModel in your research, please cite 
     pages={199--207},
     year={2024},
     organization={Modelica Association}
+    doi={10.3384/ECP207 199};
+    url={https://ecp.ep.liu.se/index.php/modelica/article/view/1145/1052}
     }
 
 **Software**: 
