@@ -54,9 +54,9 @@ If you use ExaDigiT and/or datacenterCoolingModel in your research, please cite 
 
 **ExaDigit**:
 
-    @inproceedings{exadigit,
-    title={ExaDigiT: A Framework for Digital Twins of Liquid-cooled Supercomputers Demonstrating Comprehensive Modeling of Workloads, Power, and Cooling},
-    author={Brewer, W. and Dash, S. and Maiterth, S. and Greenwood, S. and Shin, W. and Grant, D. and others},
+    @inproceedings{inproceedings,
+    title={A Digital Twin Framework for Liquid-cooled Supercomputers as Demonstrated at Exascale}, 
+    author={Brewer, Wesley and Maiterth, Matthias and Kumar, Vineet and Wojda, Rafal and Bouknight, Sedrick and Hines, Jesse and Shin, Woong and Greenwood, Scott and Grant, David and Williams, Wesley and Wang, Feiyi},
     booktitle={SC24: International Conference for High Performance Computing, Networking, Storage and Analysis},
     pages={1--18},
     year={2024},
